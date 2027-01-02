@@ -445,3 +445,87 @@ zmki_top_main {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* 侧边栏收起模式：沿用 Xenon 的 .sidebar-menu.collapsed（80px 图标栏，悬停弹出子菜单），并加收起/展开动画 */
+@media screen and (min-width: 769px) {
+  .page-container {
+    display: flex;
+    height: auto;
+    min-height: 100%;
+  }
+  .page-container .sidebar-menu {
+    display: block;
+    flex: 0 0 auto;
+    width: 280px;
+    height: auto;
+    min-height: 100vh;
+    transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .page-container .sidebar-menu.collapsed {
+    width: 80px;
+  }
+  .page-container .main-content {
+    flex: 1 1 0%;
+    width: auto;
+    min-width: 0;
+  }
+
+  .sidebar-menu .logo-env {
+    overflow: hidden;
+    max-height: 120px;
+    opacity: 1;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      padding 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+  }
+  .sidebar-menu.collapsed .logo-env {
+    display: block;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sidebar-menu .main-menu {
+    transition: padding 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sidebar-menu .main-menu > li > a {
+    overflow: hidden;
+    transition: padding 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sidebar-menu .main-menu > li > a > i {
+    transition: margin-right 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sidebar-menu .main-menu > li > a > span {
+    display: inline-block;
+    max-width: 220px;
+    white-space: nowrap;
+    transition: max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  }
+  .sidebar-menu.collapsed .main-menu > li {
+    text-align: left;
+  }
+  .sidebar-menu.collapsed .main-menu > li > a {
+    padding-left: 32px;
+    padding-right: 0;
+  }
+  .sidebar-menu.collapsed .main-menu > li > a > span {
+    display: inline-block;
+    max-width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media screen and (min-width: 996px) {
+  .board {
+    transition: padding-left 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sidebar-menu.collapsed ~ .board {
+    padding-left: 105px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .sidebar-toggle-item {
+    display: none;
+  }
+}

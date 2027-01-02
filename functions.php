@@ -273,15 +273,33 @@ EOD;
     $form->addInput($zmki_time);
 }
 
+// 把跳转链接里的 {date} / {date:格式} 替换为站点时区的当天日期，如 ?pwd={date} → ?pwd=2026-12-31
+function webstack_dynamic_url($url)
+{
+    if (!is_string($url) || strpos($url, '{date') === false) {
+        return $url;
+    }
+    $now = time();
+    if (class_exists('\Typecho\Date')) {
+        $now += \Typecho\Date::$timezoneOffset - \Typecho\Date::$serverTimezoneOffset;
+    }
+    return preg_replace_callback('/\{date(?::([A-Za-z0-9_\-\.\/]+))?\}/', function ($matches) use ($now) {
+        $format = isset($matches[1]) && $matches[1] !== '' ? $matches[1] : 'Y-m-d';
+        return date($format, $now);
+    }, $url);
+}
+
 //输出导航
 function themeFields($layout)
 {
-    $url = new Typecho_Widget_Helper_Form_Element_Text('url', NULL, NULL, _t('跳转链接'), _t('请输入跳转的 URL'));
+    $url = new Typecho_Widget_Helper_Form_Element_Text('url', NULL, NULL, _t('跳转链接'), _t('请输入跳转的 URL。支持 {date} 占位符（当天日期 YYYY-MM-DD，如 https://example.com/?pwd={date}），也可用 {date:格式} 指定 PHP 日期格式，如 {date:Ymd}'));
     $text = new Typecho_Widget_Helper_Form_Element_Text('text', NULL, NULL, _t('链接描述'), _t('请输入链接描述'));
     $logo = new Typecho_Widget_Helper_Form_Element_Text('logo', NULL, NULL, _t('链接 Logo'), _t('请输入 Logo 的 URL'));
     $layout->addItem($url);
     $layout->addItem($text);
     $layout->addItem($logo);
+    // Typecho 后台默认没有给 #custom-field 里的 input.text 设宽度，长链接会被截断
+    echo '<style>#custom-field table input.text, #custom-field table textarea { width: 100%; box-sizing: border-box; }</style>';
     logoPreview();
 }
 

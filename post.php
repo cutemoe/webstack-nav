@@ -10,8 +10,8 @@
         <div class="panel panel-default">
             <h1 class="text-gray"><?php $this->title() ?></h1>
             <p class="text-gray"><?php echo $this->fields->text; ?></p>
-            <p><a href="<?php echo $this->fields->url; ?>" rel="nofollow"
-                  target="_blank"><?php echo $this->fields->url; ?></a></p>
+            <p><a href="<?php echo webstack_dynamic_url($this->fields->url); ?>" rel="nofollow"
+                  target="_blank"><?php echo webstack_dynamic_url($this->fields->url); ?></a></p>
             <div class="panel-body">
                 <div class="row">
                     <div class="col-sm-12">

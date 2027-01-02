@@ -1,4 +1,5 @@
-<div class="sidebar-menu toggle-others fixed">
+<?php if (!isset($sidebarCollapsed)) $sidebarCollapsed = isset($_COOKIE['sidebar_collapsed']) && $_COOKIE['sidebar_collapsed'] === '1'; ?>
+<div class="sidebar-menu toggle-others fixed<?php echo $sidebarCollapsed ? ' collapsed' : ''; ?>">
     <div class="sidebar-menu-inner">
         <header class="logo-env">
             <!-- logo -->
@@ -15,14 +16,14 @@
                     <?php if (empty($children)) { ?>
                         <li>
                             <a href="<?php if ($this->is('index')): ?><?php else: ?>/<?php endif; ?>#<?php $categorys->name(); ?>"
-                               class="smooth">
+                               class="smooth" title="<?php $categorys->name(); ?>">
                                 <i class="fa fa-<?php echo str_replace('fa-', '', $categorys->slug); ?>"></i>
                                 <span class="title"><?php $categorys->name(); ?></span>
                             </a>
                         </li>
                     <?php } else { ?>
                         <li>
-                            <a>
+                            <a title="<?php $categorys->name(); ?>">
                                 <i class="fa fa-<?php echo str_replace('fa-', '', $categorys->slug); ?>"></i>
                                 <span class="title"><?php $categorys->name(); ?></span>
                             </a>
@@ -31,7 +32,7 @@
                                     <?php $child = $categorys->getCategory($mid); ?>
                                     <li>
                                         <a href="<?php if ($this->is('index')): ?><?php else: ?>/<?php endif; ?>#<?php echo $child['name']; ?>"
-                                           class="smooth"><?php echo $child['name']; ?></a>
+                                           class="smooth" title="<?php echo $child['name']; ?>"><?php echo $child['name']; ?></a>
                                     </li>
                                 <?php } ?>
                             </ul>
@@ -40,7 +41,7 @@
                 <?php endif; ?>
             <?php endwhile; ?>
             <li class="submit-tag">
-                <a href="<?php $this->options->Isabout(); ?>">
+                <a href="<?php $this->options->Isabout(); ?>" title="关于本站">
                     <i class="linecons-heart"></i>
                     <span class="smooth">关于本站</span>
                 </a>

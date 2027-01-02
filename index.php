@@ -22,11 +22,18 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 <body class="page-body <?php echo isset($_COOKIE['night']) && $_COOKIE['night'] == '1' ? 'night' : ''; ?>">
 <!-- skin-white -->
 <div class="page-container">
+    <?php $sidebarCollapsed = isset($_COOKIE['sidebar_collapsed']) && $_COOKIE['sidebar_collapsed'] === '1'; ?>
     <?php $this->need('sidebar.php'); ?>
     <!--顶部美化开始-->
     <div class="board">
         <div class="left">
             <ul class="user-info-menu left-links list-inline list-unstyled">
+                <li class="sidebar-toggle-item"><span class="board-title"><a href="javascript:;" id="sidebar-toggle" role="button"
+                                                                           title="<?php echo $sidebarCollapsed ? '展开侧栏' : '收起侧栏'; ?>"
+                                                                           aria-label="<?php echo $sidebarCollapsed ? '展开侧栏' : '收起侧栏'; ?>"
+                                                                           aria-expanded="<?php echo $sidebarCollapsed ? 'false' : 'true'; ?>"><i
+                                    class="fa fa-bars"></i></a></span>
+                </li>
                 <li><span class="board-title"><a href="<?php $this->options->zmki_links(); ?>"><i
                                     class="fa fa-plus-square"></i> 管理网址</a></span></li>
                 <li><span class="board-title "><a href="<?php $this->options->zmki_url(); ?>" target="_blank"><i
@@ -94,9 +101,9 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
                     <?php while ($posts->next()) : ?>
                         <div class="col-sm-3">
                             <div class="xe-widget xe-conversations box2 label-info"
-                                 onclick="window.open('<?php echo $posts->fields->url; ?>', '_blank')"
+                                 onclick="window.open('<?php echo webstack_dynamic_url($posts->fields->url); ?>', '_blank')"
                                  data-toggle="tooltip" data-placement="bottom" title=""
-                                 data-original-title="<?php echo $posts->fields->url; ?>">
+                                 data-original-title="<?php echo webstack_dynamic_url($posts->fields->url); ?>">
                                 <div class="xe-comment-entry">
                                 <span class="xe-user-img">
                                     <?php if (strlen($posts->fields->logo) > 0) : ?>

@@ -75,6 +75,60 @@ error_reporting(0);
 <script src="<?php echo THEME_URL ?>/js/xenon-api.js"></script>
 <script src="<?php echo THEME_URL ?>/js/xenon-toggles.js"></script>
 <script src="<?php echo THEME_URL ?>/js/xenon-custom.js"></script>
+<?php if ($this->is('index')) : ?>
+    <script type="text/javascript">
+        $(function () {
+            const $sidebar = $('.page-container .sidebar-menu');
+            const $toggle = $('#sidebar-toggle');
+            if (!$sidebar.length) return;
+
+            function getPref() {
+                const match = document.cookie.match(/(?:^|;\s*)sidebar_collapsed=([01])/);
+                return match ? match[1] : '';
+            }
+
+            function savePref(value) {
+                document.cookie = 'sidebar_collapsed=' + value + ';path=/;max-age=31536000';
+            }
+
+            function render() {
+                const collapsed = $sidebar.hasClass('collapsed');
+                const label = collapsed ? '展开侧栏' : '收起侧栏';
+                $toggle.attr('title', label)
+                    .attr('aria-label', label)
+                    .attr('aria-expanded', collapsed ? 'false' : 'true');
+            }
+
+            function setCollapsed(collapsed, persist) {
+                if (collapsed) {
+                    $sidebar.addClass('collapsed');
+                    if (typeof ps_destroy === 'function') ps_destroy();
+                } else {
+                    $sidebar.removeClass('collapsed');
+                    if (typeof ps_init === 'function') ps_init();
+                }
+                if (persist) savePref(collapsed ? '1' : '0');
+                render();
+                $(window).trigger('xenon.resize');
+            }
+
+            // Xenon 每次窗口尺寸变化都会按断点重置侧栏（平板收起/大屏展开），这里把用户选择的收起状态覆盖回来
+            function applyPref() {
+                if (isxs() || getPref() !== '1') return;
+                if (!$sidebar.hasClass('collapsed')) setCollapsed(true, false);
+            }
+
+            $toggle.on('click', function (e) {
+                e.preventDefault();
+                setCollapsed(!$sidebar.hasClass('collapsed'), true);
+            });
+
+            $(window).on('resize', applyPref);
+            applyPref();
+            render();
+        });
+    </script>
+<?php endif; ?>
 <script type="text/javascript">
     (function () {
         const cookie = {
